@@ -1,7 +1,7 @@
 # Master Makefile for Acadia HAL
 # Docker-based builds: the default (and only) build path is Docker.
 
-.DEFAULT_GOAL := all
+.DEFAULT_GOAL := help
 
 .PHONY: all build clean test format cppcheck lint doc help
 .PHONY: package package-deb package-rpm package-ipk
