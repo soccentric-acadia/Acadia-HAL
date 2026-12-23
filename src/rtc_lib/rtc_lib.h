@@ -2,7 +2,7 @@
  * @file rtc_lib.h
  * @brief Header for RtcTesting class (Raspberry Pi 5 RTC testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef RTCTESTING_H
 #define RTCTESTING_H
 #include "lib_base.h"

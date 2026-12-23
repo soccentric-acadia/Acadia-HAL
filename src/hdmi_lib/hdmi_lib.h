@@ -2,7 +2,7 @@
  * @file hdmi_lib.h
  * @brief Header for HdmiTesting class (Raspberry Pi 5 / CM5 HDMI output testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef HDMITESTING_H
 #define HDMITESTING_H
 #include "lib_base.h"

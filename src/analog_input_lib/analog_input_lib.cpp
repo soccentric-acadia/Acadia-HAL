@@ -5,7 +5,7 @@
  *          channel values, and reports the number of enabled channels. Requires
  *          an external ADC (e.g. MCP3008 via SPI) - Pi5 has no onboard ADC.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "analog_input_lib.h"
 #include "../platform_rpi5.h"

@@ -4,7 +4,7 @@
  * @details Checks SPI master presence under /sys/class/spi_master, enumerates
  *          /dev/spidev* nodes, and verifies interface access via open()+ioctl.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "spi_lib.h"
 #include "../platform_rpi5.h"

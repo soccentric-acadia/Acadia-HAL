@@ -2,7 +2,7 @@
  * @file battery_lib.h
  * @brief Header for BatteryTesting class (Raspberry Pi 5 battery testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef BATTERYTESTING_H
 #define BATTERYTESTING_H
 #include "lib_base.h"

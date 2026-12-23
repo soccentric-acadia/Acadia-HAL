@@ -4,7 +4,7 @@
  * @details Checks /dev/nvme*, reads SMART health from sysfs, reports capacity,
  *          and verifies block-device access. NVMe is optional on Pi5.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "nvme_lib.h"
 #include "../platform_rpi5.h"

@@ -6,7 +6,7 @@
  *          thermal engine (cooling_device0/1); carrier boards on CM5 may expose
  *          a PWM fan on /sys/class/pwm.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "fan_lib.h"
 #include "../platform_rpi5.h"

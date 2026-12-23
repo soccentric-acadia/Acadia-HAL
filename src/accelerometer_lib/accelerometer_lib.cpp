@@ -4,7 +4,7 @@
  * @details Checks an IIO accelerometer device, reads raw XYZ axes, and reports the
  *          scale. Pi5 has no onboard accelerometer; a HAT (e.g. LSM6DSM) is needed.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "accelerometer_lib.h"
 #include "../platform_rpi5.h"

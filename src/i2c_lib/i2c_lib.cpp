@@ -5,7 +5,7 @@
  *          devices under /sys/bus/i2c/devices, and verifies bus scan + interface
  *          access. Uses /dev/i2c-1 (I2C1, header pins 2/5,3/5) as primary.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "i2c_lib.h"
 #include "../platform_rpi5.h"

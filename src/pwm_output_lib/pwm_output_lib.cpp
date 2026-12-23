@@ -6,7 +6,7 @@
  *          usually emulated via PWM sysfs on a HAT or via pigpio. This module
  *          verifies the sysfs interface when a PWM controller is present.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "pwm_output_lib.h"
 #include "../platform_rpi5.h"

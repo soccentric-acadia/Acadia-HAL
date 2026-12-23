@@ -4,7 +4,7 @@
  * @details Checks MMC host controllers and block devices (/dev/mmcblk*). Note:
  *          standard Pi5 boots from microSD; a true eMMC requires a carrier board.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "emmc_lib.h"
 #include "../platform_rpi5.h"

@@ -2,7 +2,7 @@
  * @file i2c_lib.h
  * @brief Header for I2cTesting class (Raspberry Pi 5 I2C bus testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef I2CTESTING_H
 #define I2CTESTING_H
 #include "lib_base.h"

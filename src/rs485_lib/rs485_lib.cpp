@@ -5,7 +5,7 @@
  *          presence, termios configurability, and the RS485 direction-control
  *          ioctl (TIOCSRS485) which is available on the Linux serial driver.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "rs485_lib.h"
 #include "../platform_rpi5.h"

@@ -5,7 +5,7 @@
  *          and /proc/net/wireless: interface presence, link state, signal, and
  *          AP scan (using `iw` when available).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "wifi_lib.h"
 #include "../platform_rpi5.h"

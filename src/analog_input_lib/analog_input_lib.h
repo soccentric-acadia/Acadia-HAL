@@ -2,7 +2,7 @@
  * @file analog_input_lib.h
  * @brief Header for AnalogInputTesting class (Raspberry Pi 5 ADC testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef ANALOGINPUTTESTING_H
 #define ANALOGINPUTTESTING_H
 #include "lib_base.h"

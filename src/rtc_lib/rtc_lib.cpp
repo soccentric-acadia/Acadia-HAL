@@ -4,7 +4,7 @@
  * @details Checks /dev/rtc0 or /sys/class/rtc/rtc0, reads the RTC time, compares
  *          it to the system clock, and checks the battery-backed persistence.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "rtc_lib.h"
 #include "../platform_rpi5.h"

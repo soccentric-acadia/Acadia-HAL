@@ -4,7 +4,7 @@
  * @details Reads battery status from /sys/class/power_supply (MXL7704 PMIC or a
  *          HAT battery). Handles the case where the Pi is USB powered (no battery).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "battery_lib.h"
 #include "../platform_rpi5.h"

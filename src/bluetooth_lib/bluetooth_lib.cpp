@@ -4,7 +4,7 @@
  * @details Checks for the built-in BCM43455 Bluetooth controller (/dev/hci0 or
  *          /sys/class/bluetooth), its power state, and HCI availability.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "bluetooth_lib.h"
 #include "../platform_rpi5.h"

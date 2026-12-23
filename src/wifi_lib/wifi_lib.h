@@ -2,7 +2,7 @@
  * @file wifi_lib.h
  * @brief Header for WifiTesting class (Raspberry Pi 5 / CM5 Wi-Fi testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef WIFITESTING_H
 #define WIFITESTING_H
 #include "lib_base.h"

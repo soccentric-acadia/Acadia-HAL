@@ -2,7 +2,7 @@
  * @file mipi_csi_lib.h
  * @brief Header for MipiCsiTesting class (Raspberry Pi 5 MIPI CSI camera testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef MIPICSITESTING_H
 #define MIPICSITESTING_H
 #include "lib_base.h"

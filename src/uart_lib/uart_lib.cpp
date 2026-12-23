@@ -5,7 +5,7 @@
  *          checks baud-rate configurability via termios, and reads the kernel
  *          ring for a short poll window (non-blocking, hardware-agnostic).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "uart_lib.h"
 #include "../platform_rpi5.h"

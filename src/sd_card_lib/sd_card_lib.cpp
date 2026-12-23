@@ -4,7 +4,7 @@
  * @details Checks the MMC host, SD card block device (/dev/mmcblk0), capacity,
  *          block access, and timing. Pi5 normally boots from microSD.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "sd_card_lib.h"
 #include "../platform_rpi5.h"

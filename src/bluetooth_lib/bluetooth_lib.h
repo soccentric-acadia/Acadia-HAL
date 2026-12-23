@@ -2,7 +2,7 @@
  * @file bluetooth_lib.h
  * @brief Header for BluetoothTesting class (Raspberry Pi 5 Bluetooth testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef BLUETOOTHTESTING_H
 #define BLUETOOTHTESTING_H
 #include "lib_base.h"

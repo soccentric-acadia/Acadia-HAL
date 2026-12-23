@@ -4,7 +4,7 @@
  * @details Checks the RP1 Unicam CSI-2 controller, V4L2 camera device nodes
  *          (/dev/video*), the media controller, and format negotiation.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "mipi_csi_lib.h"
 #include "../platform_rpi5.h"

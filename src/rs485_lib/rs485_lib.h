@@ -2,7 +2,7 @@
  * @file rs485_lib.h
  * @brief Header for Rs485Testing class (Raspberry Pi 5 RS-485 bus testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef RS485TESTING_H
 #define RS485TESTING_H
 #include "lib_base.h"

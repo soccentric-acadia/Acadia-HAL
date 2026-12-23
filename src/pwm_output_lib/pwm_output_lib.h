@@ -2,7 +2,7 @@
  * @file pwm_output_lib.h
  * @brief Header for PwmOutputTesting class (Raspberry Pi 5 PWM output testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef PWMOUTPUTTESTING_H
 #define PWMOUTPUTTESTING_H
 #include "lib_base.h"

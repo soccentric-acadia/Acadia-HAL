@@ -4,7 +4,7 @@
  * @details Checks HDMI DRM connectors (/sys/class/drm/card*-HDMI-*-1), connection
  *          status, available modes, and HDMI audio ALSA cards (/proc/asound/cards).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "hdmi_lib.h"
 #include "../platform_rpi5.h"

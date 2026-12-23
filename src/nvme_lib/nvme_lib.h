@@ -2,7 +2,7 @@
  * @file nvme_lib.h
  * @brief Header for NvmeTesting class (Raspberry Pi 5 NVMe SSD testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef NVMEETESTING_H
 #define NVMEETESTING_H
 #include "lib_base.h"

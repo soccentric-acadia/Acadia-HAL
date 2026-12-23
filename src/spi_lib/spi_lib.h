@@ -2,7 +2,7 @@
  * @file spi_lib.h
  * @brief Header for SpiTesting class (Raspberry Pi 5 SPI bus testing)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef SPITESTING_H
 #define SPITESTING_H
 #include "lib_base.h"

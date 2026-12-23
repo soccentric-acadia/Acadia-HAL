@@ -5,7 +5,7 @@
  *          transmit capability. Pi5 has no native CAN controller; a SPI/MCP2515
  *          HAT is required to expose can0.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "can_bus_lib.h"
 #include "../platform_rpi5.h"

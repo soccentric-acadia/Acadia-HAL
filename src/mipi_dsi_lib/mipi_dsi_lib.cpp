@@ -4,7 +4,7 @@
  * @details Checks the RP1 DSI controller, DSI DRM connector status, and connected
  *          panel. DSI is a secondary display option on Pi5.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "mipi_dsi_lib.h"
 #include "../platform_rpi5.h"
