@@ -10,10 +10,11 @@ Protocol Buffer + gRPC definitions for the Acadia HAL Independent Validation & V
 protos/
 ├── common.proto            # Shared types (ExecutionMode, TestStatus, ResultEnvelope, …)
 ├── hal_service.proto       # Single stable gRPC service definition (never changes on module add/remove)
+├── client_service.proto    # Client ↔ Server bidi stream (ownership: doc/client-server-contract.md)
 ├── modules/                # One .proto file per HAL module
 │   ├── cpu.proto
 │   ├── gpu.proto
-│   └── …  (51 .proto files covering 35 implemented HAL modules)
+│   └── …  (54 .proto files, one per registered HAL module)
 ├── registry/
 │   └── modules.yaml        # Machine-readable module manifest
 ├── CMakeLists.txt          # Builds the hal_protos static library
