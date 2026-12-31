@@ -5,6 +5,7 @@ Notable changes to this repository, newest first.
 ## Unreleased
 
 - Add the proprietary license notice, contributing guide, security policy and this changelog.
+- tests: registry parity test — HAL server registry matches modules.yaml and every module exposes modes/version (IVV-008)
 - proto: client_service.proto adds OtaUpdate (Server->Client) and OtaStatus (Client->Server) (IVV-020)
 - docs: add client-server-contract.md (ownership, terminal batch mapping, live-run SSE); correct proto counts in protos/README (IVV-047, IVV-068)
 - proto: ModuleInfo.modes advertises each module's declared execution modes; HAL server generates the modes table from registry/modules.yaml at configure time (IVV-005)

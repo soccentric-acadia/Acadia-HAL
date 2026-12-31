@@ -1,6 +1,7 @@
 # Add all test executables
 add_subdirectory(gpu)
 add_subdirectory(cpu)
+add_subdirectory(registry)
 add_subdirectory(deep_learning_accelerator)
 add_subdirectory(vision_accelerator)
 add_subdirectory(system_memory)
