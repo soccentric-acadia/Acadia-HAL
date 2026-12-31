@@ -195,10 +195,12 @@ inline void StampResults(std::vector<::TestResult>& results,
 template<typename HalClass, typename ConfigProto, typename ResultProto>
 class TypedModuleHandler : public IModuleHandler {
   public:
-    TypedModuleHandler(std::string module_id, int version, std::string source_path)
+    TypedModuleHandler(std::string module_id, int version, std::string source_path,
+                       std::vector<std::string> modes = {})
         : module_id_(std::move(module_id))
         , version_(version)
-        , source_path_(std::move(source_path)) {}
+        , source_path_(std::move(source_path))
+        , modes_(std::move(modes)) {}
 
     // ----------------------------------------------------------------
     // RunSingleShot
@@ -518,6 +520,7 @@ class TypedModuleHandler : public IModuleHandler {
         info.set_version(version_);
         info.set_status("active");
         info.set_source_path(source_path_);
+        for (const auto& m : modes_) info.add_modes(m);
         return info;
     }
 
@@ -572,6 +575,7 @@ class TypedModuleHandler : public IModuleHandler {
     std::string              module_id_;
     int                      version_;
     std::string              source_path_;
+    std::vector<std::string> modes_;
 
     std::mutex               active_mu_;
     // Task 60: one active background module per session so concurrent runs of

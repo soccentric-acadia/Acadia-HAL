@@ -1,0 +1,97 @@
+# gen_modes.cmake — generate modules_registry_modes.inc from registry/modules.yaml.
+#
+# IVV-005: emits one std::vector<std::string> constant per module id holding
+# the module's declared execution modes, so the HAL server's ModuleInfo.modes
+# is single-sourced from the same registry the Client and Server read.
+#
+# Pure CMake (no python dependency: the Docker build image has no python3).
+# Inputs:  MODES_YAML  (path to modules.yaml)
+#          MODES_INC   (output .inc path)
+
+file(READ "${MODES_YAML}" _text)
+
+# Normalise CRLF and split into entries at each "  - id:" line.
+string(REPLACE "\r\n" "\n" _text "${_text}")
+string(REPLACE "\n  - id:" "\n@@ENTRY@@" _entry_text "${_text}")
+string(REPLACE "\n" ";" _entry_list "${_entry_text}")
+
+set(_out "// Generated from protos/registry/modules.yaml — do not edit.\n")
+string(APPEND _out "#include <string>\n#include <vector>\n")
+string(APPEND _out "namespace hal { namespace server {\n")
+string(APPEND _out "inline const std::vector<std::string> kEmptyModuleModes{};\n")
+set(_lookup "")
+
+set(_current_id "")
+set(_in_modes FALSE)
+set(_modes "")
+
+function(_flush_module _id _modes)
+    if("${_id}" STREQUAL "")
+        return()
+    endif()
+    set(_items "")
+    foreach(_m IN LISTS _modes)
+        string(STRIP "${_m}" _m)
+        if(NOT _m STREQUAL "")
+            set(_items "${_items}\"${_m}\", ")
+        endif()
+    endforeach()
+    string(REGEX REPLACE ", $" "" _items "${_items}")
+    string(APPEND _result "inline const std::vector<std::string> kModuleModes_${_id}{${_items}};\n")
+    set(_result "${_result}" PARENT_SCOPE)
+endfunction()
+
+foreach(_line IN LISTS _entry_list)
+    if(_line MATCHES "^@@ENTRY@@[ \t]*([A-Za-z0-9_]+)")
+        # Flush the previous module.
+        _flush_module("${_current_id}" "${_modes}")
+        set(_out "${_out}${_result}")
+        set(_result "")
+        set(_current_id "${CMAKE_MATCH_1}")
+        string(APPEND _lookup "    if (id == \"${_current_id}\") return kModuleModes_${_current_id};\n")
+        set(_modes "")
+        set(_in_modes FALSE)
+        continue()
+    endif()
+    if(_in_modes AND _line MATCHES "^[ \t]*-[ \t]*(.*)$")
+        set(_m "${CMAKE_MATCH_1}")
+        string(STRIP "${_m}" _m)
+        if(NOT _m STREQUAL "")
+            list(APPEND _modes "${_m}")
+        endif()
+        continue()
+    endif()
+    if(_line MATCHES "^[ \t]*modes:[ \t]*\\[(.*)\\][ \t]*$")
+        set(_inline "${CMAKE_MATCH_1}")
+        string(REPLACE "," ";" _parts "${_inline}")
+        foreach(_p IN LISTS _parts)
+            string(STRIP "${_p}" _p)
+            if(NOT _p STREQUAL "")
+                list(APPEND _modes "${_p}")
+            endif()
+        endforeach()
+        set(_in_modes FALSE)
+        continue()
+    endif()
+    if(_line MATCHES "^[ \t]*modes:[ \t]*$")
+        set(_in_modes TRUE)
+        continue()
+    endif()
+    if(_in_modes AND _line MATCHES "^[ \t]*[A-Za-z_]+:")
+        # Next top-level key ends the modes block.
+        set(_in_modes FALSE)
+    endif()
+endforeach()
+_flush_module("${_current_id}" "${_modes}")
+set(_out "${_out}${_result}")
+string(APPEND _out "inline const std::vector<std::string>& ModuleModes(const std::string& id) {\n${_lookup}    return kEmptyModuleModes;\n}\n")
+string(APPEND _out "} }\n")
+
+# Only rewrite when the content changed (keeps the build incremental).
+set(_old "")
+if(EXISTS "${MODES_INC}")
+    file(READ "${MODES_INC}" _old)
+endif()
+if(NOT _old STREQUAL _out)
+    file(WRITE "${MODES_INC}" "${_out}")
+endif()

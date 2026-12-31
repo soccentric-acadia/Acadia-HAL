@@ -159,6 +159,13 @@ target_link_libraries(hal_protos
 # ============================================================
 # 8. hal_protos_server — gRPC service implementation
 # ============================================================
+# IVV-005: generate the per-module modes table from registry/modules.yaml so
+# the HAL server's ModuleInfo.modes matches the single source of truth.
+set(MODES_YAML "${CMAKE_CURRENT_SOURCE_DIR}/registry/modules.yaml")
+set(MODES_INC "${PROTO_BINARY_DIR}/modules_registry_modes.inc")
+# Generated at configure time from registry/modules.yaml (pure CMake script — the
+# build image has no python3). file(READ/WRITE) only rewrites when changed.
+include("${CMAKE_CURRENT_SOURCE_DIR}/scripts/gen_modes.cmake")
 add_library(hal_protos_server STATIC
     server/hal_service_impl.cpp
     server/module_registry_all.cpp
@@ -168,6 +175,7 @@ target_include_directories(hal_protos_server
     PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}"  # #include "server/hal_service_impl.h"
         "${CMAKE_SOURCE_DIR}/src"      # #include "cpu_lib/cpu_lib.h"
+        "${PROTO_BINARY_DIR}"          # #include "modules_registry_modes.inc"
 )
 
 target_link_libraries(hal_protos_server

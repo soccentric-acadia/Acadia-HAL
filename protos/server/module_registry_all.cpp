@@ -1,6 +1,10 @@
 #include "server/module_registry_all.h"
 #include "server/typed_module_handler.h"
 
+// IVV-005: per-module execution modes generated from protos/registry/modules.yaml
+// at configure time (see protos/CMakeLists.txt) — keeps the registry single-sourced.
+#include "modules_registry_modes.inc"
+
 // ============================================================
 // HAL module headers  (from src/ — included via the acu_full_test include path)
 // ============================================================
@@ -128,7 +132,8 @@ namespace server {
         std::make_unique<TypedModuleHandler<                        \
             HalClass,                                               \
             PkgNs::Config,                                          \
-            PkgNs::Result>>((id), (ver), (src)))
+            PkgNs::Result>>((id), (ver), (src),                     \
+            hal::server::ModuleModes((id))))
 
 std::unique_ptr<ModuleRegistry> CreateDefaultRegistry() {
     auto reg = std::make_unique<ModuleRegistry>();

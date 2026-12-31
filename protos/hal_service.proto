@@ -95,6 +95,7 @@ message ModuleInfo {
   int32  version      = 5;
   string status       = 6;  // "active" | "deprecated"
   string source_path  = 7;  // relative path to C++ source header
+  repeated string modes = 8;  // IVV-005: supported ExecutionMode names (from modules.yaml)
 }
 
 message ListModulesRequest {}

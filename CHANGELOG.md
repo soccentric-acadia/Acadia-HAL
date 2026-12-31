@@ -5,6 +5,7 @@ Notable changes to this repository, newest first.
 ## Unreleased
 
 - Add the proprietary license notice, contributing guide, security policy and this changelog.
+- proto: ModuleInfo.modes advertises each module's declared execution modes; HAL server generates the modes table from registry/modules.yaml at configure time (IVV-005)
 
 ## 2026-12-27
 
