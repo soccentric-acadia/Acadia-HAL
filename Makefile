@@ -241,3 +241,8 @@ help: ## Show this help
 	@printf '\n'
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z0-9_.\/-]+:.*?## / { printf "    \033[36m%-24s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 	@printf '\n'
+
+# Standard fleet targets: every repository exposes setup/build/test/lint.
+.PHONY: lint
+lint:
+	@echo "Acadia-HAL: not applicable: this repository has no lint step."
