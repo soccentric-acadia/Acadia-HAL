@@ -83,6 +83,16 @@ message LogBatchAck {
   int64   batch_seq = 2;
 }
 
+// Server pushes an OTA update to the device (IVV-020). The device fetches the
+// artifact from `url` (Acadia-Server's /api/v1/ota/{upgrade_id}/artifact),
+// verifies `sha256` and applies it with swupdate.
+message OtaUpdate {
+  string upgrade_id = 1;
+  string url        = 2;
+  string sha256     = 3;
+  string version    = 4;
+}
+
 // Container for all server-to-client messages.
 message ServerMessage {
   oneof payload {
@@ -94,6 +104,7 @@ message ServerMessage {
     RestartRun     restart_run    = 6;
     BatchAck       batch_ack      = 7;
     LogBatchAck    log_batch_ack  = 8;
+    OtaUpdate      ota_update     = 9;
   }
 }
 
@@ -172,6 +183,13 @@ message StateReport {
   double               spool_pressure   = 7; // 0..1 usage/capacity (task 76)
 }
 
+// Device reports OTA progress/result for an upgrade (IVV-020).
+message OtaStatus {
+  string upgrade_id = 1;
+  string status     = 2;  // "started" | "completed" | "failed" | "rolled_back"
+  string message    = 3;
+}
+
 // Container for all client-to-server messages.
 message ClientMessage {
   oneof payload {
@@ -180,6 +198,7 @@ message ClientMessage {
     TestResultBatch  result_batch   = 3;
     LogBatch         log_batch      = 4;
     StateReport      state_report   = 5;
+    OtaStatus        ota_status     = 6;
   }
 }
 
